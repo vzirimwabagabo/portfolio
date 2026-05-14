@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentin Zirimwabagabo | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            --page-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Book Container */
+        .book {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--white);
+            box-shadow: var(--page-shadow);
+        }
+
+        /* Cover Page */
+        .cover {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 80px 60px;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .cover .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .cover .tagline {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .cover .contact-info {
+            margin-top: 50px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .cover .contact-info p {
+            margin: 5px 0;
+        }
+
+        /* Page Layout */
+        .page {
+            padding: 60px;
+            border-bottom: 1px solid #e5e7eb;
+            page-break-inside: avoid;
+        }
+
+        .page:last-child {
+            border-bottom: none;
+        }
+
+        .page-header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header h2 i {
+            font-size: 1.8rem;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* About Section */
+        .about-content {
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Education & Experience */
+        .entry {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .entry h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .entry .institution {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 3px;
+        }
+
+        .entry .date {
+            color: var(--text-light);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .entry ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .entry li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+            text-align: justify;
+        }
+
+        .entry li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .skill-category h3 {
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Projects */
+        .project-item {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .project-item h3 {
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .project-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .project-item ul {
+            list-style: none;
+        }
+
+        .project-item li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+            text-align: justify;
+        }
+
+        .project-item li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tech-stack {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Leadership Highlight */
+        .leadership-highlight {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .leadership-highlight h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Certifications */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cert-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+        }
+
+        .cert-list strong {
+            color: var(--secondary-color);
+        }
+
+        /* References */
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .reference-item {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .reference-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .reference-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Page Numbers */
+        .page-number {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .book {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .page {
+                page-break-inside: avoid;
+                padding: 40px;
+            }
+
+            .cover {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .leadership-highlight {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .tech-tag {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cover {
+                padding: 40px 30px;
+            }
+
+            .cover h1 {
+                font-size: 2.5rem;
+            }
+
+            .page {
+                padding: 40px 30px;
+            }
+
+            .two-column,
+            .skills-container,
+            .reference-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book">
+        <!-- Cover Page -->
+        <div class="cover">
+            <h1>VALENTIN ZIRIMWABAGABO</h1>
+            <p class="subtitle">Computer Scientist & Technology Leader</p>
+            <p class="tagline">
+                Building scalable distributed systems with resilience and purpose.<br>
+                Mastercard Foundation Scholar | IT Leadership Advocate
+            </p>
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> +254 758 443 326 | +250 786 216 601</p>
+                <p><i class="fas fa-envelope"></i> vzirimwabagabo0@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+            </div>
+        </div>
+
+        <!-- Page 1: Professional Summary -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-user-tie"></i> Professional Summary</h2>
+            </div>
+            <div class="about-content">
+                <p>
+                    Motivated Computer Scientist with a strong interest in <strong>Networking</strong>, 
+                    <strong>Distributed Systems</strong>, and <strong>IT Leadership</strong>. As a Mastercard 
+                    Foundation Scholar and refugee from Mahama Refugee Camp in Rwanda, I bring resilience, 
+                    adaptability, and a global perspective to every project.
+                </p>
+                <p>
+                    Eager to apply technical skills to innovative, scalable solutions while contributing 
+                    meaningfully to underserved communities.
+                </p>
+                
+                <div class="highlight-box">
+                    <strong>Core Values:</strong> Resilience • Innovation • Social Impact • Technical Excellence • 
+                    Community Empowerment
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Education -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+            </div>
+            
+            <div class="entry">
+                <h3>Bachelor of Science in Applied Computer Technology</h3>
+                <div class="institution">USIU-Africa, Nairobi, Kenya</div>
+                <div class="date">September 2022 – Present | GPA: 3.3 / 4.0</div>
+                <ul>
+                    <li><strong>Relevant Modules:</strong> Distributed Systems, Database Management, Mobile Programming (Android & React), Applied Machine Learning, Network Security, Web Development, Networking & IoT, Web Frameworks, Network Management & Security</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Page 3: Professional Experience -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-briefcase"></i> Professional Experience</h2>
+            </div>
+            
+            <div class="entry">
+                <h3>Research Intern</h3>
+                <div class="institution">The Result Consultancy Company Ltd, Kigali, Rwanda</div>
+                <div class="date">January 2025 – March 2025</div>
+                <ul>
+                    <li>Optimized data analysis workflows within the research department, improving project turnaround time.</li>
+                    <li>Developed technical proposals for research initiatives, ensuring alignment with stakeholder goals.</li>
+                    <li>Managed site visitations and fieldwork to ensure high-quality primary data collection.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Page 4: Technical Projects -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-code"></i> Technical Projects</h2>
+            </div>
+
+            <div class="project-item">
+                <h3>Undergraduate Major Recommender System</h3>
+                <div class="project-meta">Academic Project | January 2026 – Present</div>
+                <ul>
+                    <li>Built a machine learning-powered recommendation system to guide prospective students in selecting suitable undergraduate majors.</li>
+                    <li>Analyzed student profiles to generate personalized academic pathway suggestions using classification techniques.</li>
+                </ul>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Machine Learning</span>
+                    <span class="tech-tag">Data Analysis</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>Talent Hub Platform</h3>
+                <div class="project-meta">Academic Project | September 2025 – December 2025</div>
+                <ul>
+                    <li>Developed a web platform connecting talented individuals with opportunities, streamlining talent discovery and engagement.</li>
+                    <li>Implemented user authentication, profile management, and matching algorithms to facilitate meaningful connections.</li>
+                </ul>
+                <div class="tech-stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: More Projects -->
+        <div class="page">
+            <div class="project-item">
+                <h3>Distributed Computing Exploration</h3>
+                <div class="project-meta">Personal Project | September 2025 – December 2025</div>
+                <ul>
+                    <li>Researched and implemented principles of system scalability and fault tolerance.</li>
+                    <li>Developed localized networking solutions to understand low-latency data transmission.</li>
+                </ul>
+                <div class="tech-stack">
+                    <span class="tech-tag">Distributed Systems</span>
+                    <span class="tech-tag">TCP/IP</span>
+                    <span class="tech-tag">Networking</span>
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3>Full-Stack Mobile Application</h3>
+                <div class="project-meta">Academic Project | May 2024 – August 2024</div>
+                <ul>
+                    <li>Engineered a mobile solution using Android Studio with a focus on user-centric design.</li>
+                    <li>Integrated backend database management to ensure seamless data persistence and retrieval.</li>
+                </ul>
+                <div class="tech-stack">
+                    <span class="tech-tag">Android</span>
+                    <span class="tech-tag">Java</span>
+                    <span class="tech-tag">SQL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 6: Leadership -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-users"></i> Leadership & Activities</h2>
+            </div>
+
+            <div class="leadership-highlight">
+                <h3>Project Leader – Mahama Tailoring Empowerment Project (M-TEP)</h3>
+                <p>December 2025 – Present</p>
+                <p style="margin-top: 15px; line-height: 1.8;">
+                    Led a Mastercard Foundation-funded initiative training 15 vulnerable refugee youth in 
+                    tailoring and entrepreneurship at Mahama Refugee Camp, Rwanda.
+                </p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">$3K</div>
+                        <div class="stat-label">Budget Managed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Youth Trained</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">480</div>
+                        <div class="stat-label">Training Hours</div>
+                    </div>
+                </div>
+
+                <ul style="margin-top: 20px; list-style: none;">
+                    <li style="padding: 8px 0;">✓ Managed procurement of sewing machines, materials, and workspace</li>
+                    <li style="padding: 8px 0;">✓ Coordinated beneficiary recruitment, trainer engagement, and supervision</li>
+                    <li style="padding: 8px 0;">✓ Navigated logistical challenges through adaptive planning</li>
+                </ul>
+            </div>
+
+            <div class="entry" style="margin-top: 25px;">
+                <h3>Mastercard Foundation Scholar</h3>
+                <div class="institution">USIU-Africa</div>
+                <div class="date">September 2022 – Present</div>
+                <ul>
+                    <li>Engaged in intensive Transformative Leadership Training focused on social impact and ethics.</li>
+                    <li>Served as Burundian Cultural Ambassador, organizing and promoting cultural events at USIU-Africa.</li>
+                    <li>Active participant in grassroots mobilization and economic empowerment programs.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Page 7: Skills -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-tools"></i> Skills & Competencies</h2>
+            </div>
+
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Languages & Frameworks</h3>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>JavaScript (React)</li>
+                        <li>CSS</li>
+                        <li>Java</li>
+                        <li>C#</li>
+                        <li>Android Studio</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools & Infrastructure</h3>
+                    <ul class="skill-list">
+                        <li>GitHub / Git</li>
+                        <li>TCP/IP Networking</li>
+                        <li>ICT Support</li>
+                        <li>Database Management</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Professional Skills</h3>
+                    <ul class="skill-list">
+                        <li>Distributed Systems Architecture</li>
+                        <li>Team Leadership</li>
+                        <li>Conflict Resolution</li>
+                        <li>Project Management</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <ul class="skill-list">
+                        <li><strong>English:</strong> Proficient (ILR Level IV)</li>
+                        <li><strong>French:</strong> Intermediate (CEFR B1)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 8: Certifications -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-certificate"></i> Certifications</h2>
+            </div>
+
+            <ul class="cert-list">
+                <li>
+                    <strong>Introduction to IoT and Digital Transformation</strong><br>
+                    Cisco Networking Academy
+                </li>
+                <li>
+                    <strong>Transformative Leadership Training</strong><br>
+                    Mastercard Foundation Scholarship Program
+                </li>
+                <li>
+                    <strong>Intermediate Python Programming</strong><br>
+                    Professional Certification
+                </li>
+                <li>
+                    <strong>Problem-Solving & Workplace Conflict Resolution</strong><br>
+                    USIU-Africa
+                </li>
+                <li>
+                    <strong>Career Development Excellence</strong><br>
+                    USIU-Africa Career Week
+                </li>
+            </ul>
+        </div>
+
+        <!-- Page 9: References -->
+        <div class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-address-book"></i> References</h2>
+            </div>
+
+            <div class="reference-grid">
+                <div class="reference-item">
+                    <h4>Prof. Stanley Githinji</h4>
+                    <p>smgithinji@usiu.ac.ke</p>
+                    <p>USIU-Africa</p>
+                </div>
+
+                <div class="reference-item">
+                    <h4>Prof. Dr. Leah Mutanu</h4>
+                    <p>lmutanu@usiu.ac.ke</p>
+                    <p>USIU-Africa</p>
+                </div>
+
+                <div class="reference-item">
+                    <h4>Prof. Oteri Malak Omae</h4>
+                    <p>oomae@usiu.ac.ke</p>
+                    <p>USIU-Africa</p>
+                </div>
+
+                <div class="reference-item">
+                    <h4>Prof. Ann Maina</h4>
+                    <p>annmaina@usiu.ac.ke</p>
+                    <p>USIU-Africa</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Page -->
+        <div class="page" style="text-align: center; padding: 100px 60px;">
+            <h2 style="color: var(--primary-color); font-size: 2rem; margin-bottom: 20px;">
+                Thank You
+            </h2>
+            <p style="font-size: 1.1rem; color: var(--text-light); line-height: 1.8;">
+                I look forward to discussing how my skills and experiences<br>
+                can contribute to your organization.
+            </p>
+            <div style="margin-top: 40px; font-size: 1.2rem;">
+                <p><i class="fas fa-envelope"></i> vzirimwabagabo0@gmail.com</p>
+                <p style="margin-top: 10px;"><i class="fas fa-phone"></i> +254 758 443 326</p>
+            </div>
+        </div>
+
+        <div class="page-number">— End of Portfolio —</div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="window.print()">
+            <i class="fas fa-print"></i> Print / PDF
+        </button>
+    </div>
+
+    <script>
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
