@@ -41,3 +41,9 @@ build/
 .project
 .settings/
 *.iml
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
